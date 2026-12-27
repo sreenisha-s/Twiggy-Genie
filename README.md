@@ -97,6 +97,52 @@ npm run dev:web   # http://localhost:5173
 
 ---
 
+## Test Logins & Evaluation Token
+
+### 1. Instant Evaluator Token (`POST /api/eval/token`)
+Create a fresh isolated test user and Bearer token in one call:
+
+```bash
+curl -X POST http://localhost:4000/api/eval/token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "diet": "veg",
+    "allergens": ["peanut"],
+    "city": "Bengaluru",
+    "budget": 500
+  }'
+```
+
+### 2. Standard UI Sign Up / Login
+- Open `/auth`, switch to **Sign Up**, and register any email + password (minimum 6 characters), then complete `/onboarding` to set your city, diet, and allergens.
+
+---
+
+## Feature Status
+
+| Area | Status | Notes |
+|---|---|---|
+| Responsive Web + Mobile PWA | Implemented | Desktop 3-col, Tablet drawers, Mobile bottom nav + manifest/SW |
+| Official Dataset Seed (`R001–R120`, `D0001–D3000`) | Implemented | Idempotent seed in `prisma/seed.ts` |
+| Auth & Profile (`signup`, `login`, `me`, `profile`, `eval/token`) | Implemented | JWT Bearer + bcrypt + Zod validation |
+| Dietary, Allergen, Budget & Prompt-Injection Safety Engine | Implemented | Enforced in `apps/api/src/safety/index.ts` |
+| Haversine Delivery ETA | Implemented | Configurable `TRAVEL_SPEED_KMPH` + city demo disclosure |
+| Multi-Restaurant Cart + Twiggy Pay Gateway | Implemented | Preview → Confirmation → Payment Gateway → Place Order |
+| Order Lifecycle Simulator & SSE Tracking | Implemented | `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` |
+| Official MCP Server (`/mcp` Streamable HTTP, 8 tools) | Implemented | Bearer-authenticated; `apps/mcp` |
+| Genie AI Agent (Gemini + Deterministic Fallback) | Implemented | Multi-turn context, streaming SSE traces |
+| Unit & API Guard Tests (`npm test`) | Implemented | 11/11 passing (`tests/safety`, `tests/api`) |
+| 40-Intent Evaluation Runner (`npm run eval`) | Implemented | Ready in `scripts/eval.ts` |
+
+---
+
+## AI Usage Log
+
+- **Runtime AI**: `@google/genai` (`gemini-2.5-flash`) function-calling orchestrator in `apps/api/src/services/genie.service.ts` with a deterministic tool-calling fallback when `GEMINI_API_KEY` is unset.
+- **Development Assistance**: Built using Antigravity AI coding assistant for scaffolding the TypeScript monorepo, Prisma schema, Express REST routes, MCP Streamable HTTP server, React/Tailwind responsive UI, Vitest tests, and generating custom dish photography assets in `apps/web/public/images/dishes/`. All generated code was typechecked, built, and tested locally.
+
+---
+
 ## Evaluation Token Contract (`POST /api/eval/token`)
 
 For automated evaluators and external MCP testing without manual signup:
