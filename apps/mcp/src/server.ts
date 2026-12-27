@@ -12,7 +12,7 @@ import { registerTwiggyTools } from './tools/registerTools.js';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '../../.env') });
 
-const PORT = Number(process.env.MCP_PORT ?? 4001);
+const PORT = Number(process.env.PORT ?? process.env.MCP_PORT ?? 4001);
 
 const app = express();
 app.use(cors());
