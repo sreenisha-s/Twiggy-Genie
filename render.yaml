@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: twiggy-genie-web-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run db:generate && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: TRAVEL_SPEED_KMPH
+        value: "24"
+
+  - type: web
+    name: twiggy-genie-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run db:generate && npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/mcp
+    startCommand: npm run start:mcp
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        sync: false
+      - key: API_URL
+        sync: false

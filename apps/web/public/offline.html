@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — Twiggy Genie</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #101827;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 24px;
+        text-align: center;
+      }
+      .card {
+        max-width: 400px;
+        background: #172334;
+        border: 1px solid rgba(22, 184, 166, 0.3);
+        border-radius: 20px;
+        padding: 32px 24px;
+      }
+      h1 { color: #16B8A6; margin: 0 0 12px; font-size: 22px; }
+      p { color: #C9F7EA; line-height: 1.5; font-size: 14px; margin: 0 0 20px; }
+      button {
+        background: #16B8A6;
+        color: #101827;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You're Offline</h1>
+      <p>Twiggy Genie needs an internet connection to fetch live restaurant menus, safety checks, and order updates.</p>
+      <button onclick="window.location.reload()">Try Again</button>
+    </div>
+  </body>
+</html>
